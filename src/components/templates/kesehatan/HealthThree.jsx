@@ -1,8 +1,7 @@
-import React from 'react';
 import FadeIn from '../../common/FadeIn';
 
 const HealthThree = ({ data }) => {
-  const { profile, certifications, rotations } = data;
+  const { profile, certifications } = data;
 
   return (
     <div className="bg-healthpro-surface text-healthpro-on-surface font-sans selection:bg-healthpro-primary-fixed selection:text-healthpro-on-primary-fixed">

@@ -1,4 +1,3 @@
-import React from 'react';
 
 const AgroField = ({ data }) => {
   const { profile, fieldworks } = data;

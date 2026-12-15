@@ -1,8 +1,8 @@
-export const templatesData = {
+// Template rancangan awal (komponen JSX buatan tangan di src/components/templates).
+export const legacyData = {
   'health-1': {
     name: 'CareerFolio Health - Premium',
     category: 'Kesehatan & Medis',
-    price: 349000,
     mockContent: {
       profile: {
         name: 'dr. Andi Pratama',
@@ -23,7 +23,6 @@ export const templatesData = {
   'health-2': {
     name: 'CareerFolio Health - Pro',
     category: 'Kesehatan & Medis',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Dr. James Aris, MD',
@@ -40,7 +39,6 @@ export const templatesData = {
   'health-3': {
     name: 'CareerFolio Health - Executive',
     category: 'Kesehatan & Medis',
-    price: 599000,
     mockContent: {
       profile: {
         name: 'Dr. Aris Setiawan',
@@ -57,7 +55,6 @@ export const templatesData = {
   'agro-1': {
     name: 'CareerFolio Agro - Field Expert',
     category: 'Pertanian & Lingkungan',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Budi Santoso, S.P.',
@@ -75,7 +72,6 @@ export const templatesData = {
   'agro-2': {
     name: 'CareerFolio Agro - Researcher',
     category: 'Pertanian & Lingkungan',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Elena Thorne',
@@ -93,7 +89,6 @@ export const templatesData = {
   'agro-3': {
     name: 'CareerFolio Agro - Tech Data',
     category: 'Pertanian & Lingkungan',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Elena Thorne',
@@ -111,7 +106,6 @@ export const templatesData = {
   'tech-1': {
     name: 'CareerFolio Tech - Constructor',
     category: 'Teknik Non-IT',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Alex Chen',
@@ -128,7 +122,6 @@ export const templatesData = {
   'tech-2': {
     name: 'CareerFolio Tech - Industrial',
     category: 'Teknik Non-IT',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Jordan Hayes',
@@ -146,7 +139,6 @@ export const templatesData = {
   'tech-3': {
     name: 'CareerFolio Tech - Architectural',
     category: 'Teknik Non-IT',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Elias Vaughn',
@@ -164,7 +156,6 @@ export const templatesData = {
   'law-prac': {
     name: 'CareerFolio Law - Associate',
     category: 'Hukum & Soshum',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Dewi Lestari, S.H., M.H.',
@@ -183,7 +174,6 @@ export const templatesData = {
   'biz-fin': {
     name: 'CareerFolio Business - Analyst',
     category: 'Ekonomi & Bisnis',
-    price: 499000,
     mockContent: {
       profile: {
         name: 'Eko Putra, S.E., BKP',
@@ -198,6 +188,23 @@ export const templatesData = {
         { label: 'Fundraising Success', value: '$2M+' }
       ],
       certifications: ['Brevet Pajak A & B Terapan', 'CFA Level 1 Passed', 'Financial Modeling Institute (FMI)']
+    }
+  },
+  'tech-mech': {
+    name: 'CareerFolio Tech - Mech',
+    category: 'Teknik Non-IT',
+    mockContent: {
+      profile: {
+        name: 'Rizal Fadhillah',
+        title: 'Teknik Mesin, konsentrasi Konversi Energi',
+        bio: 'Mahasiswa tingkat akhir yang terbiasa di bengkel dan di depan simulasi. Dua tahun menjadi asisten Laboratorium Perpindahan Panas, magang di bagian maintenance pabrik pakan ternak, dan sekarang menulis skripsi tentang efisiensi boiler biomassa cangkang sawit.',
+      },
+      skills: ['SolidWorks', 'ANSYS Fluent', 'AutoCAD', 'MATLAB', 'Pengelasan SMAW', 'Bubut & frais konvensional', 'Analisis getaran', 'K3 Umum'],
+      projects: [
+        { id: 1, name: 'Retrofit penukar kalor shell-and-tube', role: 'Penanggung jawab desain', specs: 'Penggantian baffle segmental 25% ke 35%; penurunan tekanan sisi shell turun 18% pada debit 4,2 m³/jam. Diverifikasi dengan pengujian di Lab Perpindahan Panas.' },
+        { id: 2, name: 'Jadwal perawatan prediktif conveyor pakan', role: 'Mahasiswa magang, tim maintenance', specs: 'Pengukuran getaran bearing tiap minggu selama 10 minggu; dua bearing diganti sebelum rusak, downtime tak terencana turun dari 9 jam menjadi 2 jam per bulan.' },
+        { id: 3, name: 'Turbin pico-hydro untuk dusun', role: 'Ketua tim KKN tematik', specs: 'Turbin crossflow D = 200 mm, head 6 m, keluaran terukur 1,1 kW; menerangi 14 rumah dan 1 musala. Dokumen perawatan diserahkan ke karang taruna.' }
+      ]
     }
   }
 };

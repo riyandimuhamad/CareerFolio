@@ -1,43 +1,50 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { api } from '../lib/api';
 
-const AuthContext = createContext();
+// Status login admin diambil dari server (cookie httpOnly). Browser tidak menyimpan rahasia apa pun.
+const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [state, setState] = useState({ checked: false, isAuthenticated: false, storage: null });
 
-  useEffect(() => {
-    // Check local storage for auth state on initial load
-    const storedAuth = localStorage.getItem('careerfolio_admin_auth');
-    if (storedAuth === 'true') {
-      setIsAuthenticated(true);
+  const refresh = useCallback(async () => {
+    try {
+      const s = await api.admin.session();
+      setState({ checked: true, isAuthenticated: true, storage: s.storage });
+    } catch {
+      setState({ checked: true, isAuthenticated: false, storage: null });
     }
-    setLoading(false);
   }, []);
 
-  const login = (password) => {
-    const adminPassword = import.meta.env.VITE_ADMIN_PASSWORD || 'admin123';
-    
-    if (password === adminPassword) {
-      setIsAuthenticated(true);
-      localStorage.setItem('careerfolio_admin_auth', 'true');
-      return true;
-    }
-    return false;
+  useEffect(() => {
+    let alive = true;
+    api.admin
+      .session()
+      .then((s) => alive && setState({ checked: true, isAuthenticated: true, storage: s.storage }))
+      .catch(() => alive && setState({ checked: true, isAuthenticated: false, storage: null }));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const login = async (password) => {
+    await api.admin.login(password);
+    await refresh();
   };
 
-  const logout = () => {
-    setIsAuthenticated(false);
-    localStorage.removeItem('careerfolio_admin_auth');
+  const logout = async () => {
+    await api.admin.logout().catch(() => {});
+    setState({ checked: true, isAuthenticated: false, storage: null });
   };
+
+  const expire = useCallback(() => setState({ checked: true, isAuthenticated: false, storage: null }), []);
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated, login, logout, loading }}>
+    <AuthContext.Provider value={{ ...state, loading: !state.checked, login, logout, expire }}>
       {children}
     </AuthContext.Provider>
   );
 };
 
-export const useAuth = () => {
-  return useContext(AuthContext);
-};
+export const useAuth = () => useContext(AuthContext);

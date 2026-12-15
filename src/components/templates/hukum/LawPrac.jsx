@@ -1,4 +1,3 @@
-import React from 'react';
 import FadeIn from '../../common/FadeIn';
 import { motion } from 'framer-motion';
 

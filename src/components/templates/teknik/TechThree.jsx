@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const TechThree = ({ data }) => {
   const { profile, fieldworks } = data;
@@ -122,7 +122,6 @@ void main() {
 
   useEffect(() => {
     // Mouse Tracking Glow
-    let glowInterval;
     const handleMouseMoveGlow = (e) => {
       const cards = document.querySelectorAll('.mouse-glow');
       cards.forEach(card => {

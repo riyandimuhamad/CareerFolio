@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 
 const AgroOne = ({ data }) => {
   const { profile, fieldworks } = data;

@@ -1,33 +1,25 @@
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { SITE } from '../../lib/site';
 
-const SEO = ({ 
-  title = "CareerFolio | Buat Portofolio Profesional dalam Sekejap", 
-  description = "Platform pembuatan portofolio premium instan untuk mahasiswa dan fresh graduate. Pilih desain sesuai rumpun jurusan Anda (Kesehatan, Teknik, Hukum, Pertanian, Bisnis).",
-  name = "CareerFolio",
-  type = "website",
-  image = "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=1200&auto=format&fit=crop"
-}) => {
-  return (
-    <Helmet>
-      {/* Standard metadata tags */}
-      <title>{title}</title>
-      <meta name='description' content={description} />
-      
-      {/* Facebook & WhatsApp tags */}
-      <meta property="og:type" content={type} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
-      
-      {/* Twitter tags */}
-      <meta name="twitter:creator" content={name} />
-      <meta name="twitter:card" content={type} />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
-    </Helmet>
-  );
-};
+const SEO = ({
+  title = 'CareerFolio | Portofolio Online Sesuai Jurusanmu',
+  description = 'Portofolio online untuk mahasiswa dan fresh graduate, disusun sesuai bahasa jurusanmu: kesehatan, teknik, pertanian, hukum, ekonomi, seni, pendidikan, dan lainnya.',
+  path,
+  noindex = false,
+}) => (
+  <Helmet>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {SITE.url && path != null && <link rel="canonical" href={SITE.url + path} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+  </Helmet>
+);
 
 export default SEO;

@@ -1,4 +1,3 @@
-import React from 'react';
 
 const TechCivil = ({ data }) => {
   const { profile, projects, skills } = data;
@@ -18,7 +17,7 @@ const TechCivil = ({ data }) => {
                 <p className="text-2xl text-gray-400">{profile.title}</p>
               </div>
               <div className="mt-8 md:mt-0 text-right">
-                <p className="text-sm text-gray-500 mb-2">ID: ENG-{Math.floor(Math.random() * 10000)}</p>
+                <p className="text-sm text-gray-500 mb-2">ID: ENG-{String(profile.name.length * 397).padStart(4, "0")}</p>
                 <p className="text-sm text-gray-500">REV: 1.0.0</p>
               </div>
             </div>

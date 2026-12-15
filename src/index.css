@@ -7,3 +7,20 @@
     @apply antialiased text-gray-900 bg-white;
   }
 }
+
+/* ---------- Mesin template portofolio (.pf) ---------- */
+@layer components {
+  .pf { font-family: var(--font-body); color: var(--ink); background: var(--bg); }
+  .pf-display { font-family: var(--font-display); }
+  .pf-mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
+  .pf-ink { color: var(--ink); }
+  .pf-muted { color: var(--muted); }
+  .pf-accent { color: var(--accent); }
+  .pf-bg { background-color: var(--bg); }
+  .pf-paper { background-color: var(--paper); }
+  .pf-accent-bg { background-color: var(--accent); color: var(--on-accent); }
+  .pf-soft-bg { background-color: var(--soft); }
+  .pf-line { border-color: var(--line); }
+  .pf-rule { background-color: var(--line); }
+  .pf a:focus-visible, .pf button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
