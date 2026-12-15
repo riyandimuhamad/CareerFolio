@@ -46,7 +46,7 @@ supabase/migrations/ Skema database
 src/data/catalog.js  Rumpun ilmu, paket & harga, status pesanan (dipakai frontend & server)
 src/data/orderFields.js  Pertanyaan form per rumpun
 src/data/templates/
-  themes.js          49 tema (gaya + palet + huruf)
+  themes.js          64 tema (gaya + palet + huruf)
   majors/*.js        Isi contoh per jurusan, dikelompokkan per rumpun
   legacy.js          Template lama (komponen khusus)
 src/components/portfolio/

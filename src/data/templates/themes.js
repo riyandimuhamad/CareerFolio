@@ -114,4 +114,21 @@ export const THEMES = {
   'terminal-terang': t('terminal', { ...F.spacegrotesk, ...B.inter, ...M.jetbrains }, { bg: '#F6F8FA', paper: '#FFFFFF', soft: '#EAEEF2', ink: '#1F2328', muted: '#57606A', accent: '#0A6B3C', onAccent: '#FFFFFF', line: '#D0D7DE' }),
   'terminal-ungu': t('terminal', { ...F.syne, ...B.inter, ...M.spaceMono }, { bg: '#12101C', paper: '#191626', soft: '#251F38', ink: '#ECE8F7', muted: '#A9A2C2', accent: '#C3A6FF', onAccent: '#160B33', line: '#332C4A' }),
   'terminal-kuning': t('terminal', { ...F.plexSans, ...B.plex, ...M.plexMono }, { bg: '#FBFAF4', paper: '#FFFFFF', soft: '#F1EEDD', ink: '#1A1907', muted: '#59573F', accent: '#7A5B00', onAccent: '#FFFFFF', line: '#DEDAC2' }),
+
+  // ---------- Tambahan ----------
+  'klinis-langit': t('clinical', { ...F.plexSans, ...B.plex }, { bg: '#F3F8FB', paper: '#FFFFFF', soft: '#DDEDF6', ink: '#0E1E29', muted: '#475B68', accent: '#0B5E86', onAccent: '#FFFFFF', line: '#D0E2EC' }),
+  'klinis-karang': t('clinical', { ...F.fraunces, ...B.dmsans }, { bg: '#FBF7F4', paper: '#FFFFFF', soft: '#F4E5DC', ink: '#24160F', muted: '#5F4E44', accent: '#9A3F1C', onAccent: '#FFFFFF', line: '#EAD9CE' }),
+  'komunitas-ungu': t('community', { ...F.bricolage, ...B.dmsans }, { bg: '#F8F6FC', paper: '#FFFFFF', soft: '#E9E3F6', ink: '#1C1530', muted: '#564E6B', accent: '#5B3A9E', onAccent: '#FFFFFF', line: '#DED7EE' }),
+  'komunitas-toska': t('community', { ...F.fredoka, ...B.nunitoSans }, { bg: '#F2F9F8', paper: '#FFFFFF', soft: '#D8EFEC', ink: '#0E2422', muted: '#46605C', accent: '#0D6E66', onAccent: '#FFFFFF', line: '#CDE6E2' }),
+  'blueprint-merah': t('blueprint', { ...F.barlowCond, ...B.plex, ...M.plexMono }, { bg: '#F7F3EE', paper: '#FFFDF9', soft: '#EEE5DA', ink: '#1B140E', muted: '#5A4F45', accent: '#A3291B', onAccent: '#FFFFFF', line: '#D9CCBD', grid: 'rgba(163,41,27,0.10)', gridFine: 'rgba(163,41,27,0.04)' }),
+  'lapangan-kopi': t('field', { ...F.literata, ...B.sourceSans, ...M.plexMono }, { bg: '#F3EDE4', paper: '#FBF8F2', soft: '#E7DCCB', ink: '#211710', muted: '#5C4C3E', accent: '#7A4517', onAccent: '#FFFFFF', line: '#D6C7B2', rule: 'rgba(122,69,23,0.08)' }),
+  'lapangan-sungai': t('field', { ...F.newsreader, ...B.publicSans, ...M.plexMono }, { bg: '#EEF2EF', paper: '#F9FBF9', soft: '#DCE6DF', ink: '#101C16', muted: '#475A50', accent: '#1F5E46', onAccent: '#FFFFFF', line: '#C9D7CE', rule: 'rgba(31,94,70,0.08)' }),
+  'metrik-teal': t('metrics', { ...F.manrope, ...B.inter }, { bg: '#F4F7F7', paper: '#FFFFFF', soft: '#E0ECEC', ink: '#0F1E1F', muted: '#4A5B5C', accent: '#0E6466', onAccent: '#FFFFFF', line: '#D3E0E0' }),
+  'editorial-bata': t('editorial', { ...F.playfair, ...B.lora }, { bg: '#FAF5EF', paper: '#FFFFFF', soft: '#F1E6D9', ink: '#1E140E', muted: '#5D4E42', accent: '#9C3D1E', onAccent: '#FFFFFF', line: '#E3D5C5' }),
+  'akademik-merah': t('academic', { ...F.garamond, ...B.sourceSerif }, { bg: '#FCFAF7', paper: '#FFFFFF', soft: '#F3ECE4', ink: '#1C1512', muted: '#5A4E47', accent: '#8B1E2B', onAccent: '#FFFFFF', line: '#E5DBD1' }),
+  'studio-kuning': t('studio', { ...F.syne, ...B.dmsans }, { bg: '#FBF6E6', paper: '#FFFDF5', soft: '#F2E6BE', ink: '#1A1505', muted: '#575034', accent: '#6E4F00', onAccent: '#FFFFFF', line: '#E2D5A8' }),
+  'studio-ungu': t('studio', { ...F.dmserif, ...B.dmsans }, { bg: '#F6F3F9', paper: '#FFFFFF', soft: '#E6DDF0', ink: '#1A1225', muted: '#554A63', accent: '#5E2F8C', onAccent: '#FFFFFF', line: '#DCD1E8' }),
+  'swiss-ungu': t('swiss', { ...F.spacegrotesk, ...B.inter }, { bg: '#FFFFFF', paper: '#FFFFFF', soft: '#F2F0F6', ink: '#0E0B14', muted: '#524D5C', accent: '#5B2BB5', onAccent: '#FFFFFF', line: '#D6D2DD' }),
+  'panggung-hijau': t('stage', { ...F.playfair, ...B.worksans }, { bg: '#0C110E', paper: '#121915', soft: '#1C2A22', ink: '#EAF2EC', muted: '#A6B8AC', accent: '#7FD3A2', onAccent: '#06180D', line: '#2A3A31' }),
+  'terminal-biru': t('terminal', { ...F.plexSans, ...B.plex, ...M.jetbrains }, { bg: '#0B1220', paper: '#111A2C', soft: '#1A2640', ink: '#E5ECF6', muted: '#9FB0C8', accent: '#6CB8FF', onAccent: '#04142A', line: '#28364F' }),
 };
