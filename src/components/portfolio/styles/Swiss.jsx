@@ -97,7 +97,7 @@ export default function Swiss({ content }) {
           <p className="text-sm font-bold uppercase tracking-[0.14em] pf-ink md:col-span-3">Kontak</p>
           <ul className="flex flex-wrap gap-x-8 gap-y-2 md:col-span-9">
             {contactItems(person).map((c) => (
-              <li key={c.href}><a href={c.href} className="text-lg font-medium underline decoration-[color:var(--accent)] decoration-2 underline-offset-4 pf-ink">{c.label}</a></li>
+              <li key={c.label}><a href={c.href} className="text-lg font-medium underline decoration-[color:var(--accent)] decoration-2 underline-offset-4 pf-ink">{c.label}</a></li>
             ))}
           </ul>
         </footer>

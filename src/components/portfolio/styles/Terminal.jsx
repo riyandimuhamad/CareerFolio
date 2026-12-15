@@ -104,7 +104,7 @@ export default function Terminal({ content }) {
           <p className="pf-muted"><span className="pf-accent">$</span> contact --list</p>
           <ul className="mt-2 space-y-1">
             {contactItems(person).map((c) => (
-              <li key={c.href}><a href={c.href} className="underline underline-offset-4 pf-ink">{c.label}</a></li>
+              <li key={c.label}><a href={c.href} className="underline underline-offset-4 pf-ink">{c.label}</a></li>
             ))}
           </ul>
         </footer>

@@ -80,7 +80,7 @@ export default function Editorial({ content }) {
             <h2 id="kontak-ed" className={skin.meta}>Kontak</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {contactItems(person).map((c) => (
-                <li key={c.href}><a href={c.href} className="break-all underline decoration-1 underline-offset-4 pf-ink">{c.label}</a></li>
+                <li key={c.label}><a href={c.href} className="break-all underline decoration-1 underline-offset-4 pf-ink">{c.label}</a></li>
               ))}
               {person.location && <li className="pf-muted">{person.location}</li>}
             </ul>

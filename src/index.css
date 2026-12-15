@@ -11,7 +11,7 @@
 /* ---------- Mesin template portofolio (.pf) ---------- */
 @layer components {
   .pf { font-family: var(--font-body); color: var(--ink); background: var(--bg); }
-  .pf-display { font-family: var(--font-display); }
+  .pf-display { font-family: var(--font-display); overflow-wrap: break-word; }
   .pf-mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
   .pf-ink { color: var(--ink); }
   .pf-muted { color: var(--muted); }

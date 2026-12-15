@@ -86,7 +86,7 @@ export default function Blueprint({ content, theme }) {
         <footer className="mt-16 grid border-2 pf-line pf-paper pf-mono text-xs sm:grid-cols-[1fr_auto]">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 p-4">
             {contactItems(person).map((c) => (
-              <li key={c.href}><a href={c.href} className="underline underline-offset-4 pf-ink">{c.label}</a></li>
+              <li key={c.label}><a href={c.href} className="underline underline-offset-4 pf-ink">{c.label}</a></li>
             ))}
           </ul>
           <div className="grid grid-cols-3 border-t-2 pf-line sm:border-l-2 sm:border-t-0">

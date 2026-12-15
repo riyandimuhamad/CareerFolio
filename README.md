@@ -1,16 +1,79 @@
-# React + Vite
+# CareerFolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Layanan portofolio online untuk mahasiswa dan fresh graduate dari semua rumpun ilmu. Pengunjung memilih template sesuai jurusan, mengisi form pesanan, lalu admin menindaklanjuti lewat WhatsApp dan panel admin.
 
-Currently, two official plugins are available:
+- **Frontend:** Vite + React 19 + Tailwind CSS
+- **Backend:** Vercel Functions di folder `api/` (kode bersama di `server/`)
+- **Data:** Supabase (tabel `orders` dan `events`), diakses hanya dari server
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Menjalankan di komputer sendiri
 
-## React Compiler
+```bash
+git clone https://github.com/riyandimuhamad/CareerFolio.git
+cd CareerFolio
+npm install
+cp .env.example .env   # isi sesuai kebutuhan, boleh kosong untuk coba-coba
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Buka http://localhost:5173. Saat `npm run dev`, folder `api/` ikut berjalan lewat plugin Vite (`server/dev-api.js`), jadi tidak perlu Vercel CLI.
 
-## Expanding the ESLint configuration
+Bila `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` kosong, pesanan disimpan **di memori** (hilang saat server dimatikan). Panel admin menampilkan peringatan untuk mode ini. Kata sandi admin lokal bawaan: `admin-lokal-123` (hanya berlaku di luar production).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Menyiapkan Supabase
+
+1. Buat project di Supabase.
+2. Buka **SQL Editor**, tempel isi `supabase/migrations/20261215000000_init.sql`, jalankan.
+   (Atau dengan Supabase CLI: `supabase db push`.)
+3. Salin **Project URL** dan **service_role key** dari Project Settings → API ke `.env`.
+
+Tabel memakai Row Level Security tanpa policy untuk `anon`/`authenticated`, jadi tidak bisa dibaca dari browser. Semua akses lewat `api/` dengan service role. Jangan pernah memberi awalan `VITE_` pada kunci rahasia.
+
+## Deploy ke Vercel
+
+1. Import repositori di Vercel (framework: Vite).
+2. Isi Environment Variables: semua yang ada di `.env.example`. `ADMIN_PASSWORD` minimal 10 karakter, `JWT_SECRET` minimal 32 karakter acak.
+3. Deploy. `vercel.json` sudah mengatur rewrite SPA, header keamanan, dan cache aset.
+
+Di Vercel, server menolak berjalan tanpa Supabase dan rahasia admin, supaya pesanan tidak pernah tersimpan di memori secara diam-diam.
+
+## Struktur
+
+```
+api/                 Endpoint: orders, track, admin/{login,logout,session,orders,stats,export}
+server/              HTTP helper, auth (JWT cookie httpOnly), validasi pesanan, penyimpanan
+supabase/migrations/ Skema database
+src/data/catalog.js  Rumpun ilmu, paket & harga, status pesanan (dipakai frontend & server)
+src/data/orderFields.js  Pertanyaan form per rumpun
+src/data/templates/
+  themes.js          49 tema (gaya + palet + huruf)
+  majors/*.js        Isi contoh per jurusan, dikelompokkan per rumpun
+  legacy.js          Template lama (komponen khusus)
+src/components/portfolio/
+  styles/*.jsx       11 gaya tata letak: Editorial, Clinical, Blueprint, FieldJournal,
+                     Metrics, Studio, Academic, Community, Swiss, Stage, Terminal
+  blocks.jsx         Blok isi (pengalaman, proyek, tabel, publikasi, karya, ...)
+```
+
+## Menambah template jurusan
+
+Tambahkan satu entri `T(...)` di file rumpun yang sesuai, misalnya `src/data/templates/majors/teknik.js`:
+
+```js
+T('teknik-nuklir', K, 'Teknik Nuklir', 'blueprint-navy', 'Nama Template', 'Deskripsi singkat.', {
+  person: person('Nama, S.T.', 'Judul profesi', { univ, year, loc, status }, 'Ringkasan diri.'),
+  highlights: hl(['angka', 'keterangan'], ...),
+  sections: [S.exp(...), S.proj(...), S.table(...), S.cred(...)],
+})
+```
+
+Semua orang, angka, dan pengalaman di isi contoh **fiktif**. Halaman preview menampilkan keterangan itu kepada pengunjung.
+
+## Perintah
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run dev` | Server pengembangan + API |
+| `npm run build` | Build produksi ke `dist/` |
+| `npm run lint` | ESLint |
+| `npm run check:themes` | Uji kontras warna semua tema (WCAG) |

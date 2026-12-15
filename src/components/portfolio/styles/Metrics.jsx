@@ -14,7 +14,7 @@ const skin = {
   specs: 'mt-4 grid grid-cols-2 gap-3 text-sm',
   specKey: 'text-xs uppercase tracking-wider pf-muted',
   specVal: 'text-right font-semibold tabular-nums pf-ink',
-  outcome: 'mt-auto pt-4 text-2xl font-semibold tracking-tight tabular-nums pf-accent',
+  outcome: 'mt-auto border-t pf-line pt-4 text-base font-semibold leading-snug pf-accent',
   tableWrap: 'overflow-x-auto rounded-xl border pf-line pf-paper',
   table: 'w-full text-left text-sm tabular-nums',
   th: 'px-4 py-3 text-xs font-semibold uppercase tracking-wider pf-muted border-b pf-line',
@@ -27,6 +27,7 @@ const skin = {
   points: 'mt-3 space-y-1.5 list-disc pl-5 marker:text-[color:var(--accent)]',
   quote: 'rounded-xl pf-accent-bg p-8',
   quoteText: 'text-xl leading-relaxed',
+  quoteBy: 'mt-4 text-sm font-medium',
   skillHead: 'text-xs font-semibold uppercase tracking-wider pf-muted',
 };
 
@@ -81,7 +82,7 @@ export default function Metrics({ content }) {
           <span className="pf-muted">{person.location}</span>
           <ul className="flex flex-wrap gap-4">
             {contactItems(person).map((c) => (
-              <li key={c.href}><a href={c.href} className="font-medium underline underline-offset-4 pf-ink">{c.label}</a></li>
+              <li key={c.label}><a href={c.href} className="font-medium underline underline-offset-4 pf-ink">{c.label}</a></li>
             ))}
           </ul>
         </footer>

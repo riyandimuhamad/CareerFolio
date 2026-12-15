@@ -88,7 +88,7 @@ export default function Clinical({ content }) {
             <h2 className="pf-display text-2xl font-semibold">Mari berdiskusi</h2>
             <ul className="mt-4 flex flex-wrap gap-3">
               {contactItems(person).map((c) => (
-                <li key={c.href}>
+                <li key={c.label}>
                   <a href={c.href} className="inline-flex rounded-full border border-current px-4 py-2 text-sm font-medium">{c.label}</a>
                 </li>
               ))}

@@ -81,7 +81,7 @@ export default function Stage({ content }) {
         <p className="text-sm uppercase tracking-[0.2em] pf-muted">Pemesanan & kolaborasi</p>
         <ul className="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-2">
           {contactItems(person).map((c) => (
-            <li key={c.href}><a href={c.href} className="pf-display text-xl underline decoration-1 underline-offset-8 pf-ink">{c.label}</a></li>
+            <li key={c.label}><a href={c.href} className="pf-display text-xl underline decoration-1 underline-offset-8 pf-ink">{c.label}</a></li>
           ))}
         </ul>
       </footer>

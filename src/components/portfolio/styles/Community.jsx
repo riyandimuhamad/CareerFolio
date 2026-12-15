@@ -23,6 +23,7 @@ const skin = {
   points: 'mt-3 space-y-1.5 list-disc pl-5 marker:text-[color:var(--accent)]',
   quote: 'relative rounded-3xl pf-accent-bg p-10 pt-14',
   quoteText: 'pf-display text-2xl leading-relaxed',
+  quoteBy: 'mt-5 text-sm font-medium',
   statement: 'max-w-3xl space-y-4',
   lead: 'text-lg leading-relaxed pf-ink',
 };
@@ -73,7 +74,7 @@ export default function Community({ content }) {
           <p className="mt-2 pf-ink">Saya senang dihubungi untuk magang, kolaborasi program, atau sekadar bertukar cerita.</p>
           <ul className="mt-6 flex flex-wrap gap-3">
             {contactItems(person).map((c) => (
-              <li key={c.href}><a href={c.href} className="inline-block rounded-full pf-accent-bg px-5 py-2.5 text-sm font-semibold">{c.label}</a></li>
+              <li key={c.label}><a href={c.href} className="inline-block rounded-full pf-accent-bg px-5 py-2.5 text-sm font-semibold">{c.label}</a></li>
             ))}
           </ul>
         </div>

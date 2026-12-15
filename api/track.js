@@ -18,7 +18,7 @@ export const POST = handle(async (request) => {
   }
   const body = await readJson(request, 2048);
   if (!TYPES.has(body.type)) return empty;
-  const templateId = body.templateId && templateById(String(body.templateId)) ? String(body.templateId) : null;
+  const templateId = (body.templateId && templateById(String(body.templateId))?.id) || null;
   await insertEvent({ type: body.type, template_id: templateId });
   return empty;
 });

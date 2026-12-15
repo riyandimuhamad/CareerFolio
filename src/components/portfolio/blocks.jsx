@@ -170,7 +170,7 @@ export function Quote({ s, skin }) {
   return (
     <figure className={skin.quote}>
       <blockquote className={skin.quoteText}>“{s.text}”</blockquote>
-      <figcaption className={skin.meta}>
+      <figcaption className={skin.quoteBy ?? skin.meta}>
         {s.by}{s.role ? `, ${s.role}` : ''}
       </figcaption>
     </figure>

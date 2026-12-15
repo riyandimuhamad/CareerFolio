@@ -67,7 +67,8 @@ const skin = {
 
 export default function Studio({ content }) {
   const { person, highlights = [], sections } = content;
-  const words = person.name.split(' ');
+  const [bareName, ...degree] = person.name.split(',');
+  const words = bareName.trim().split(' ');
   return (
     <div className="pf min-h-full">
       <header className="px-6 pb-14 pt-8 sm:px-10">
@@ -75,10 +76,11 @@ export default function Studio({ content }) {
           <span>{person.title}</span>
           <span>{person.status}</span>
         </div>
-        <h1 className="pf-display mt-16 text-[15vw] font-bold uppercase leading-[0.82] tracking-tighter pf-ink sm:text-[11vw]">
+        <h1 className="pf-display mt-16 text-[12.5vw] font-bold uppercase leading-[0.82] tracking-tighter pf-ink sm:text-[11vw]">
           {words.map((w, i) => (
             <span key={i} className={i % 2 ? 'block pf-accent' : 'block'}>{w}</span>
           ))}
+          {degree.length > 0 && <span className="mt-4 block font-sans text-2xl font-medium normal-case tracking-normal pf-muted">{degree.join(',').trim()}</span>}
         </h1>
         <div className="mt-12 grid gap-8 md:grid-cols-[1fr_1fr]">
           <p className="max-w-xl text-xl leading-relaxed pf-ink">{person.summary}</p>
@@ -112,7 +114,7 @@ export default function Studio({ content }) {
         <p className="pf-display text-4xl font-bold uppercase leading-none tracking-tight sm:text-6xl">Ayo bikin sesuatu.</p>
         <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-lg">
           {contactItems(person).map((c) => (
-            <li key={c.href}><a href={c.href} className="underline decoration-2 underline-offset-4">{c.label}</a></li>
+            <li key={c.label}><a href={c.href} className="underline decoration-2 underline-offset-4">{c.label}</a></li>
           ))}
         </ul>
         <p className="mt-8 text-sm">{person.university} · {person.location}</p>

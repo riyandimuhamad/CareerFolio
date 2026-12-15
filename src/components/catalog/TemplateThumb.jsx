@@ -26,7 +26,7 @@ export default function TemplateThumb({ template }) {
   return (
     <div ref={box} className="relative aspect-[16/10] overflow-hidden bg-gray-100" aria-hidden="true">
       {visible && (
-        <div className="pointer-events-none absolute left-0 top-0 origin-top-left select-none" style={{ width: 1280, height: 800, transform: `scale(${scale})` }} inert="">
+        <div className="pointer-events-none absolute left-0 top-0 origin-top-left select-none" style={{ width: 1280, height: 800, transform: `scale(${scale})` }} inert>
           <TemplateView template={template} />
         </div>
       )}

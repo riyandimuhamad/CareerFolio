@@ -63,7 +63,7 @@ export default function FieldJournal({ content, theme }) {
           <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-6 py-8 sm:px-10 md:grid-cols-4">
             {highlights.map((h) => (
               <li key={h.label}>
-                <p className="pf-display text-4xl pf-ink">{h.value}</p>
+                <p className="pf-display text-3xl pf-ink sm:text-4xl">{h.value}</p>
                 <p className="pf-mono mt-1 text-xs uppercase tracking-wider pf-muted">{h.label}</p>
               </li>
             ))}
@@ -91,7 +91,7 @@ export default function FieldJournal({ content, theme }) {
           <p className="pf-display text-2xl italic pf-ink">Catatan berikutnya bisa ditulis bersama.</p>
           <ul className="flex flex-wrap gap-3">
             {contactItems(person).map((c) => (
-              <li key={c.href}><a href={c.href} className="pf-mono inline-block rounded-sm pf-accent-bg px-3 py-2 text-xs uppercase tracking-wider">{c.label}</a></li>
+              <li key={c.label}><a href={c.href} className="pf-mono inline-block rounded-sm pf-accent-bg px-3 py-2 text-xs uppercase tracking-wider">{c.label}</a></li>
             ))}
           </ul>
         </div>

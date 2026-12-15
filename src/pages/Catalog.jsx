@@ -82,9 +82,10 @@ const Catalog = () => {
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((t) => (
             <li key={t.id} className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-shadow hover:shadow-lg">
-              <Link to={`/preview/${t.id}`} tabIndex={-1} aria-hidden="true" className="block border-b border-gray-100">
+              <div className="relative border-b border-gray-100">
                 <TemplateThumb template={t} />
-              </Link>
+                <Link to={`/preview/${t.id}`} tabIndex={-1} aria-hidden="true" className="absolute inset-0" />
+              </div>
               <div className="flex flex-1 flex-col p-5">
                 <p className="text-xs font-semibold uppercase tracking-wider text-gray-600">{t.major}</p>
                 <h2 className="mt-1 text-lg font-bold text-gray-900">{t.name}</h2>

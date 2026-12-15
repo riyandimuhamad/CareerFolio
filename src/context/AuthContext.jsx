@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { useLocation } from 'react-router-dom';
 import { api } from '../lib/api';
 
 // Status login admin diambil dari server (cookie httpOnly). Browser tidak menyimpan rahasia apa pun.
@@ -17,7 +18,12 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
+  // Sesi hanya dicek di area admin, supaya pengunjung biasa tidak memicu permintaan ke server.
+  const { pathname } = useLocation();
+  const needsCheck = !state.checked && /^\/(admin|login)/.test(pathname);
+
   useEffect(() => {
+    if (!needsCheck) return;
     let alive = true;
     api.admin
       .session()
@@ -26,7 +32,7 @@ export const AuthProvider = ({ children }) => {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [needsCheck]);
 
   const login = async (password) => {
     await api.admin.login(password);

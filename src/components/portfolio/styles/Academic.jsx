@@ -43,7 +43,7 @@ export default function Academic({ content }) {
           <p className="mt-1 pf-muted">{person.university} · {person.year}</p>
           <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm">
             {contactItems(person).map((c) => (
-              <li key={c.href}><a href={c.href} className="underline underline-offset-4 pf-accent">{c.label}</a></li>
+              <li key={c.label}><a href={c.href} className="underline underline-offset-4 pf-accent">{c.label}</a></li>
             ))}
             {person.location && <li className="pf-muted">{person.location}</li>}
           </ul>
