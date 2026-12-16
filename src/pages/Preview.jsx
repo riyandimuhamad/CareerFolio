@@ -4,6 +4,8 @@ import { ArrowLeft, Monitor, Smartphone } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import TemplateView from '../components/portfolio/TemplateView';
 import { templateById } from '../data/templates';
+import { similarTemplates } from '../data/search';
+import TemplateCard from '../components/catalog/TemplateCard';
 import { categoryById } from '../data/catalog';
 import { track } from '../lib/track';
 import { cn } from '../lib/utils';
@@ -76,6 +78,25 @@ const Preview = () => {
           </div>
         )}
       </div>
+
+      <section className="border-t border-gray-300 bg-gray-50 px-4 py-12" aria-labelledby="serupa">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="serupa" className="text-2xl font-bold text-gray-900">Template lain untuk {category?.short}</h2>
+              <p className="mt-1 text-gray-700">Gaya berbeda, isi sama-sama ditulis untuk rumpun ini.</p>
+            </div>
+            <Link to={`/catalog?rumpun=${template.category}`} className="text-sm font-semibold text-gray-900 underline underline-offset-4">
+              Lihat semua {category?.short}
+            </Link>
+          </div>
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {similarTemplates(template).map((t) => (
+              <li key={t.id}><TemplateCard template={t} compact heading="h3" /></li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </div>
   );
 };
