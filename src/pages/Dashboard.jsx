@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, Download, FileText, LogOut, RefreshCw, Search, ShoppingCart } from 'lucide-react';
+import { Activity, Download, FileText, LogOut, RefreshCw, Search, Settings, ShoppingCart } from 'lucide-react';
 import SEO from '../components/common/SEO';
 import OrderDetail from '../components/admin/OrderDetail';
+import NotifySettings from '../components/admin/NotifySettings';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../lib/api';
 import { CATEGORIES, ORDER_STATUSES, categoryById, formatRupiah, statusById } from '../data/catalog';
@@ -89,6 +90,7 @@ const TABS = [
   { id: 'ringkasan', label: 'Ringkasan', icon: Activity },
   { id: 'pesanan', label: 'Pesanan', icon: ShoppingCart },
   { id: 'template', label: 'Template', icon: FileText },
+  { id: 'pengaturan', label: 'Pengaturan', icon: Settings },
 ];
 
 const Dashboard = () => {
@@ -169,7 +171,7 @@ const Dashboard = () => {
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-extrabold text-gray-900">{TABS.find((t) => t.id === tab).label}</h1>
           <div className="flex flex-wrap items-center gap-2">
-            {tab !== 'pesanan' && (
+            {(tab === 'ringkasan' || tab === 'template') && (
               <div className="inline-flex rounded-lg border border-gray-300 bg-white p-0.5" role="group" aria-label="Rentang waktu">
                 {[7, 30, 90, 365].map((d) => (
                   <button key={d} type="button" onClick={() => setDays(d)} aria-pressed={days === d}
@@ -324,6 +326,8 @@ const Dashboard = () => {
             <p className="border-t border-gray-100 px-4 py-3 text-xs text-gray-600">Isi contoh template diubah di <code>src/data/templates/</code>, lalu deploy ulang.</p>
           </div>
         )}
+
+        {tab === 'pengaturan' && <NotifySettings onError={onError} />}
       </div>
 
       {openOrder && (

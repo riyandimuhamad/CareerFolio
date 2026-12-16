@@ -69,6 +69,23 @@ npm run dev        # cek dulu jalan di http://localhost:5173
 - **Gagal login admin**: cek `ADMIN_PASSWORD` dan `JWT_SECRET`, lalu Redeploy setelah mengubah variabel.
 - Setelah mengubah variabel apa pun, selalu **Redeploy** supaya perubahannya terbaca.
 
+## Opsional: notifikasi WhatsApp saat ada pesanan baru
+
+- [ ] Daftar di fonnte.com, sambungkan nomor WA **pengirim** (sebaiknya nomor khusus bisnis), lalu salin token perangkat.
+- [ ] Di Vercel, tambahkan:
+
+| Nama | Isi |
+|---|---|
+| `FONNTE_TOKEN` | token perangkat Fonnte (rahasia) |
+| `ADMIN_NOTIFY_WA` | nomor admin **penerima**, mis. `6281234567890`; beberapa nomor dipisah koma |
+| `SITE_URL` | alamat situs, agar pesan berisi tautan ke admin |
+| `NOTIFY_WEBHOOK_URL` / `NOTIFY_WEBHOOK_SECRET` | opsional, untuk n8n/Make/Zapier |
+
+- [ ] Redeploy, buka **Admin → Pengaturan**, lalu klik **Kirim pesan uji**.
+
+Isi pesannya: kode, nama, jurusan, template, paket, harga, dan tautan `wa.me` untuk langsung chat pelanggan.
+Kalau Fonnte gagal, pesanan tetap tersimpan; kegagalannya tercatat di log Vercel.
+
 ## Opsional: domain sendiri
 
 **Vercel → Settings → Domains**: tambahkan domain, ikuti instruksi DNS dari Vercel,

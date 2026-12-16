@@ -33,6 +33,8 @@ export const api = {
     updateOrder: (id, patch) => request(`admin/orders?id=${encodeURIComponent(id)}`, { method: 'PATCH', body: patch }),
     deleteOrder: (id) => request(`admin/orders?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
     stats: (days) => request(`admin/stats?days=${days}`),
+    notifyStatus: () => request('admin/notify'),
+    notifyTest: () => request('admin/notify', { method: 'POST' }),
     exportUrl: '/api/admin/export',
   },
 };
