@@ -31,6 +31,8 @@ Tabel memakai Row Level Security tanpa policy untuk `anon`/`authenticated`, jadi
 
 ## Deploy ke Vercel
 
+Checklist lengkap langkah demi langkah ada di [DEPLOY.md](DEPLOY.md).
+
 1. Import repositori di Vercel (framework: Vite).
 2. Isi Environment Variables: semua yang ada di `.env.example`. `ADMIN_PASSWORD` minimal 10 karakter, `JWT_SECRET` minimal 32 karakter acak.
 3. Deploy. `vercel.json` sudah mengatur rewrite SPA, header keamanan, dan cache aset.
