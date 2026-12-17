@@ -8,9 +8,11 @@ Layanan portofolio online untuk mahasiswa dan fresh graduate dari semua rumpun i
 
 ## Menjalankan di komputer sendiri
 
+Butuh Node.js 20 atau lebih baru.
+
 ```bash
-git clone https://github.com/riyandimuhamad/CareerFolio.git
-cd CareerFolio
+git clone https://github.com/riyandimuhamad/careerfolio.git
+cd careerfolio
 npm install
 cp .env.example .env   # isi sesuai kebutuhan, boleh kosong untuk coba-coba
 npm run dev
@@ -18,7 +20,17 @@ npm run dev
 
 Buka http://localhost:5173. Saat `npm run dev`, folder `api/` ikut berjalan lewat plugin Vite (`server/dev-api.js`), jadi tidak perlu Vercel CLI.
 
-Bila `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` kosong, pesanan disimpan **di memori** (hilang saat server dimatikan). Panel admin menampilkan peringatan untuk mode ini. Kata sandi admin lokal bawaan: `admin-lokal-123` (hanya berlaku di luar production).
+Bila `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` kosong, pesanan disimpan **di memori** (hilang saat server dimatikan). Panel admin menampilkan peringatan untuk mode ini.
+
+### Masuk ke panel admin
+
+| | |
+|---|---|
+| Alamat | http://localhost:5173/login |
+| Kata sandi | isi `ADMIN_PASSWORD` di `.env`; bila kosong (atau kurang dari 10 karakter) di lokal: `admin-lokal-123` |
+
+Admin hanya memakai kata sandi, tanpa nama pengguna. Kata sandi bawaan `admin-lokal-123` tidak pernah berlaku
+di production: di Vercel server menolak berjalan sampai `ADMIN_PASSWORD` dan `JWT_SECRET` diisi.
 
 ## Menyiapkan Supabase
 
